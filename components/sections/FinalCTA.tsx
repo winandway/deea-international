@@ -1,5 +1,5 @@
-import { Phone, Mail } from "lucide-react";
-import { CONTACT } from "@/lib/contact";
+import { PhoneRevealCard } from "@/components/shared/RevealPhone";
+import { EmailRevealCard } from "@/components/shared/RevealEmail";
 
 export function FinalCTA() {
   return (
@@ -9,7 +9,7 @@ export function FinalCTA() {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 80% 60% at 50% 50%, oklch(0.88 0.075 85 / 0.4), transparent 70%)",
+            "radial-gradient(ellipse 80% 65% at 50% 50%, oklch(0.58 0.23 25 / 0.2), transparent 70%)",
         }}
       />
 
@@ -26,39 +26,8 @@ export function FinalCTA() {
         </p>
 
         <div className="mx-auto mt-12 grid max-w-2xl gap-4 sm:grid-cols-2">
-          <a
-            href={CONTACT.phone.tel}
-            className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-6 text-left transition-all hover:-translate-y-0.5 hover:border-gold hover:shadow-lg hover:shadow-gold/15"
-          >
-            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-soft to-gold text-background shadow-sm">
-              <Phone className="size-5" strokeWidth={2} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                Llámanos
-              </span>
-              <span className="mt-0.5 block truncate font-serif text-lg font-semibold text-foreground">
-                {CONTACT.phone.display}
-              </span>
-            </span>
-          </a>
-
-          <a
-            href={CONTACT.email.mailto}
-            className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-6 text-left transition-all hover:-translate-y-0.5 hover:border-gold hover:shadow-lg hover:shadow-gold/15"
-          >
-            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-soft to-gold text-background shadow-sm">
-              <Mail className="size-5" strokeWidth={2} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                Escríbenos
-              </span>
-              <span className="mt-0.5 block truncate font-serif text-base font-semibold text-foreground sm:text-lg">
-                {CONTACT.email.display}
-              </span>
-            </span>
-          </a>
+          <PhoneRevealCard />
+          <EmailRevealCard />
         </div>
       </div>
     </section>

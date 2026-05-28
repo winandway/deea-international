@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
-import { CONTACT } from "@/lib/contact";
+import { NavMailButton } from "@/components/shared/RevealEmail";
 
 const navLinks = [
   { href: "/#servicios", label: "Servicios" },
@@ -17,7 +17,7 @@ export function Navbar() {
           className="group flex items-center gap-2.5"
           aria-label="Deea International — inicio"
         >
-          <span className="relative inline-flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-gold-soft to-gold-deep text-background shadow-sm">
+          <span className="relative inline-flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-crimson-soft to-crimson-deep text-cream shadow-sm">
             <Sparkles className="size-4.5" strokeWidth={2.2} />
           </span>
           <span className="font-serif text-xl font-semibold tracking-tight text-foreground">
@@ -38,12 +38,9 @@ export function Navbar() {
           ))}
         </ul>
 
-        <a
-          href={CONTACT.email.mailto}
-          className="inline-flex h-10 items-center justify-center rounded-full bg-foreground px-5 text-sm font-medium text-background transition-all hover:bg-foreground/90 hover:shadow-md"
-        >
+        <NavMailButton className="inline-flex h-10 items-center justify-center rounded-full bg-foreground px-5 text-sm font-medium text-background transition-all hover:bg-foreground/90 hover:shadow-md">
           Comenzar
-        </a>
+        </NavMailButton>
       </nav>
     </header>
   );

@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Send } from "lucide-react";
-import { CONTACT } from "@/lib/contact";
+import { buildMailto } from "@/lib/contact";
 
 export function ContactForm() {
   const [submitting, setSubmitting] = useState(false);
@@ -28,9 +28,10 @@ export function ContactForm() {
       .filter(Boolean)
       .join("\n");
 
-    const href = `mailto:${CONTACT.email.display}?subject=${encodeURIComponent(
-      `Consulta de ${name || "un cliente"} — Deea International`
-    )}&body=${encodeURIComponent(body)}`;
+    const href = buildMailto(
+      `Consulta de ${name || "un cliente"} — Deea International`,
+      body
+    );
 
     window.location.href = href;
     setTimeout(() => setSubmitting(false), 800);

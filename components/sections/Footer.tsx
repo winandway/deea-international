@@ -1,7 +1,5 @@
 import Link from "next/link";
 import {
-  Phone,
-  Mail,
   MapPin,
   Instagram,
   Facebook,
@@ -9,6 +7,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { CONTACT } from "@/lib/contact";
+import { PhoneRevealFooterLink } from "@/components/shared/RevealPhone";
+import { EmailRevealFooterLink } from "@/components/shared/RevealEmail";
 
 const socials = [
   { icon: Instagram, label: "Instagram", href: CONTACT.social.instagram.href },
@@ -33,7 +33,7 @@ export function Footer() {
               className="inline-flex items-center gap-2.5"
               aria-label="Deea International"
             >
-              <span className="inline-flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-gold-soft to-gold-deep text-background shadow-sm">
+              <span className="inline-flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-crimson-soft to-crimson-deep text-cream shadow-sm">
                 <Sparkles className="size-4.5" strokeWidth={2.2} />
               </span>
               <span className="font-serif text-xl font-semibold tracking-tight">
@@ -84,28 +84,10 @@ export function Footer() {
             </h3>
             <ul className="mt-5 space-y-4 text-sm">
               <li>
-                <a
-                  href={CONTACT.phone.tel}
-                  className="group flex items-start gap-3 text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  <Phone
-                    className="mt-0.5 size-4 shrink-0 text-gold-deep"
-                    strokeWidth={1.8}
-                  />
-                  <span>{CONTACT.phone.display}</span>
-                </a>
+                <PhoneRevealFooterLink />
               </li>
               <li>
-                <a
-                  href={CONTACT.email.mailto}
-                  className="group flex items-start gap-3 break-all text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  <Mail
-                    className="mt-0.5 size-4 shrink-0 text-gold-deep"
-                    strokeWidth={1.8}
-                  />
-                  <span>{CONTACT.email.display}</span>
-                </a>
+                <EmailRevealFooterLink />
               </li>
               <li className="flex items-start gap-3 text-muted-foreground">
                 <MapPin

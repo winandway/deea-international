@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Cormorant_Garamond } from "next/font/google";
-import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { CONTACT } from "@/lib/contact";
 import "./globals.css";
 
@@ -43,12 +42,13 @@ export const metadata: Metadata = {
   },
 };
 
+// Nota: omitimos el campo `email` a propósito en el JSON-LD para evitar que
+// scrapers de spam lo extraigan del HTML. El correo solo se revela al
+// usuario tras una interacción explícita (ver components/shared/RevealEmail).
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: CONTACT.brand.legalName,
-  telephone: CONTACT.phone.raw,
-  email: CONTACT.email.display,
   address: {
     "@type": "PostalAddress",
     addressLocality: CONTACT.address.locality,
@@ -72,7 +72,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
-        <WhatsAppButton />
       </body>
     </html>
   );

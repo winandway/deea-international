@@ -1,29 +1,19 @@
 import type { Metadata } from "next";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { PhoneRevealListItem } from "@/components/shared/RevealPhone";
+import { EmailRevealListItem } from "@/components/shared/RevealEmail";
 import { CONTACT } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Contacto",
   description:
-    "Escríbenos, llámanos o déjanos tu consulta. Te respondemos el mismo día con una cotización clara.",
+    "Escríbenos o déjanos tu consulta. Te respondemos el mismo día con una cotización clara.",
 };
 
 const items = [
-  {
-    icon: Phone,
-    label: "Teléfono",
-    value: CONTACT.phone.display,
-    href: CONTACT.phone.tel,
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    value: CONTACT.email.display,
-    href: CONTACT.email.mailto,
-  },
   {
     icon: MapPin,
     label: "Dirección",
@@ -43,7 +33,7 @@ export default function ContactoPage() {
             className="pointer-events-none absolute inset-0 -z-10 opacity-60"
             style={{
               backgroundImage:
-                "radial-gradient(ellipse 60% 50% at 50% 0%, oklch(0.88 0.075 85 / 0.5), transparent 70%)",
+                "radial-gradient(ellipse 60% 50% at 50% 0%, oklch(0.46 0.21 22 / 0.3), transparent 70%)",
             }}
           />
           <div className="mx-auto max-w-4xl px-6 text-center">
@@ -80,10 +70,16 @@ export default function ContactoPage() {
                 Formas de contacto
               </h2>
               <ul className="mt-8 space-y-5">
+                <li className="rounded-2xl border border-border bg-card p-5 transition-all hover:border-gold/60 hover:shadow-md hover:shadow-gold/10">
+                  <PhoneRevealListItem />
+                </li>
+                <li className="rounded-2xl border border-border bg-card p-5 transition-all hover:border-gold/60 hover:shadow-md hover:shadow-gold/10">
+                  <EmailRevealListItem />
+                </li>
                 {items.map(({ icon: Icon, label, value, href }) => {
                   const content = (
                     <div className="flex items-start gap-5">
-                      <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-soft to-gold text-background shadow-md shadow-gold/20">
+                      <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-crimson-soft to-crimson-deep text-cream shadow-md shadow-gold/20">
                         <Icon className="size-6" strokeWidth={1.8} />
                       </span>
                       <div className="min-w-0 flex-1 pt-1">
