@@ -58,7 +58,7 @@ export function Services() {
                 key={title}
                 className="group relative overflow-hidden rounded-2xl border border-border bg-card p-7 transition-all hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-lg hover:shadow-gold/10"
               >
-                <div className="mb-5 inline-flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-gold-soft/40 to-gold/30 text-gold-deep">
+                <div className="mb-5 inline-flex size-12 items-center justify-center rounded-xl border border-crimson/30 bg-crimson/10 text-crimson-soft">
                   <Icon className="size-5.5" strokeWidth={1.8} />
                 </div>
                 <h3 className="font-serif text-xl font-semibold text-foreground">
